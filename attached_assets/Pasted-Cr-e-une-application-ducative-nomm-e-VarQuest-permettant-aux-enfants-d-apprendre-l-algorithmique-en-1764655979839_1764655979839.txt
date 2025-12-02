@@ -1,0 +1,209 @@
+Crée une application éducative nommée VarQuest permettant aux enfants d’apprendre l’algorithmique en utilisant une syntaxe algorithmique française stricte.
+L’application doit inclure un éditeur d’algorithmes complet capable de :
+
+analyser (parser) la syntaxe
+
+compiler en une représentation interne
+
+exécuter l’algorithme étape par étape
+
+afficher les valeurs en mémoire
+
+détecter les erreurs et indiquer précisément la ligne concernée
+
+proposer une correction ou une explication claire
+
+⭐ Syntaxe algorithmique française à respecter (STRICTE)
+Structure :
+ALGORITHME Nom
+VARIABLES
+    nom : TYPE
+DEBUT
+    ...
+FIN
+
+Déclaration des variables :
+VARIABLES
+    age : ENTIER
+    prix : REEL
+    nom : CHAINE
+    ok : BOOLEEN
+
+Affectation :
+variable ← valeur
+
+Entrées :
+LIRE(variable)
+
+Sorties (OBLIGATOIREMENT sous forme de fonction) :
+AFFICHER(expression)
+
+Conditions :
+SI condition ALORS
+    ...
+SINON
+    ...
+FINSI
+
+Boucles :
+TANT QUE condition FAIRE
+    ...
+FIN TANT QUE
+
+POUR i ← 1 A 10 FAIRE
+    ...
+FINPOUR
+
+Fonctions :
+FONCTION Nom(param1, param2) : TYPE
+DEBUT
+    ...
+    RETOURNER valeur
+FINFONCTION
+
+🎯 Fonctionnalités à implémenter dans l’éditeur
+1. Éditeur texte type VSCode
+
+basé sur Monaco Editor
+
+coloration syntaxique (mots clés : ALGORITHME, VARIABLES, DEBUT, FIN, AFFICHER, LIRE, SI, etc.)
+
+autocomplétion (noms de variables, mots-clés)
+
+indentation automatique
+
+numéros de ligne et surlignage des erreurs
+
+2. Grammaire & Parser
+
+Créer une grammaire officielle pour cette syntaxe (via ANTLR / PEG.js / Nearley).
+Le parser doit :
+
+vérifier la déclaration des variables
+
+vérifier le type des expressions
+
+vérifier la cohérence des instructions
+
+créer un AST (arbre syntaxique)
+
+3. “Compilateur” interne
+
+À partir de l’AST généré, construire :
+
+un plan d’exécution
+
+un environnement mémoire (table des variables)
+
+une structure d’instructions
+
+4. Moteur d’exécution (interpréteur)
+
+exécuter l’algorithme ligne par ligne
+
+mettre à jour les variables
+
+afficher la sortie (console dans l’application)
+
+afficher la “mémoire” sous forme de boîtes visuelles
+
+5. Détection et affichage des erreurs
+
+L’éditeur doit repérer et indiquer :
+
+variable non déclarée
+
+type incompatible
+
+fonction inexistante
+
+erreur de parenthèses
+
+erreur dans AFFICHER()
+
+faute dans les mots-clés (ex : “FINSI” obligatoire)
+
+boucle sans FIN
+
+indentation incorrecte
+
+etc.
+
+Exemple d’erreur :
+
+Erreur ligne 7 : La variable agee n'existe pas.
+Avez-vous voulu écrire age ?
+
+6. Interface d’exécution
+
+Créer les composants pour :
+
+lancer l’algorithme
+
+l’exécuter pas à pas
+
+afficher les résultats
+
+montrer la mémoire (tableau visuel des variables)
+
+afficher les messages d’erreur
+
+7. Intégration Blockly
+
+Créer une version “blocs” pour les enfants :
+
+blocs pour déclarer variable
+
+blocs pour affectation
+
+blocs pour AFFICHER()
+
+blocs pour conditions et boucles
+
+Le résultat doit pouvoir être converti automatiquement en pseudocode.
+
+8. Exercices
+
+Inclure :
+
+20 exercices
+
+mode correction automatique
+
+explication pas à pas de la solution
+
+🔧 Technologies demandées
+
+React pour le frontend
+
+Monaco Editor pour l’éditeur
+
+Blockly pour la version visuelle
+
+Parser via ANTLR, Nearley ou PEG.js
+
+Interpréteur en JavaScript
+
+Node.js + Express pour le backend
+
+PostgreSQL pour les exercices et profils
+
+📦 Livrables demandés
+
+Structure du projet générée
+
+Code de base de l’éditeur (Monaco + parser + exécution)
+
+Intégration Blockly
+
+Grammaire complète
+
+Interpréteur fonctionnel
+
+Interface d’exécution pas à pas
+
+Détecteur d’erreurs ligne-par-ligne
+
+20 exercices préchargés
+
+README clair
