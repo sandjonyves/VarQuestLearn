@@ -1,7 +1,7 @@
 import { create } from 'zustand';
-import { Interpreter, ExecutionState } from './interpreter';
-import { Parser } from './parser';
-import { ProgramNode } from './types';
+import { Interpreter, ExecutionState } from './engine/interpreter';
+import { Parser } from './engine/parser';
+import { ProgramNode } from './engine/types';
 
 interface AppState {
   code: string;
@@ -17,6 +17,7 @@ interface AppState {
   stepExecution: () => void;
   stopExecution: () => void;
   resetExecution: () => void;
+  provideInput: (value: string) => void;
 }
 
 export const useStore = create<AppState>((set, get) => ({
@@ -45,7 +46,7 @@ FIN`,
     if (error) {
       set({ 
         ast: null, 
-        parseError: `Erreur ligne ${error.location?.start?.line}: ${error.message}`,
+        parseError: `Erreur ligne ${error.location?.start?.line || '?'}: ${error.message}`,
         executionState: null
       });
     } else {
@@ -65,11 +66,22 @@ FIN`,
     }
     
     const interpreter = new Interpreter(get().ast!);
+    const state = interpreter.getState();
+    
     set({ 
       interpreter, 
-      executionState: interpreter.getState(false),
-      isExecuting: true
+      executionState: state,
+      isExecuting: !state.isFinished
     });
+    
+    // Auto-run if not "step-by-step" mode? 
+    // The user asked for "step()". The UI has "Exécuter" and "Pas à pas".
+    // "Exécuter" should probably run until end or input.
+    // We'll implement a loop here or just let the user click? 
+    // Usually "Run" means "Run until end".
+    
+    // For now, "Exécuter" just initializes.
+    // We should probably add a "runAll" method.
   },
 
   stepExecution: () => {
@@ -93,5 +105,13 @@ FIN`,
       executionState: null, 
       isExecuting: false 
     });
+  },
+  
+  provideInput: (value: string) => {
+      const { interpreter } = get();
+      if (interpreter) {
+          interpreter.provideInput(value);
+          get().stepExecution(); // Resume immediately
+      }
   }
 }));

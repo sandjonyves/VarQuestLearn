@@ -1,0 +1,201 @@
+Je veux que tu corriges entièrement l’interpréteur de mon projet VarQuest (éditeur d’algorithmes français).
+Tu dois remplacer le moteur existant par un système complet comprenant :
+
+un parser réel (Nearley, Peg.js ou une grammaire maison → mais PAS de regex simples)
+
+un AST complet
+
+un interpréteur réel qui exécute chaque instruction
+
+une console qui affiche les résultats de AFFICHER()
+
+une mémoire actualisée après chaque instruction
+
+une détection d’erreurs avec numéro de ligne
+
+⚠️ INTERDIT :
+
+simulation d’exécution
+
+retourner un résultat inventé
+
+“mock” ou valeurs statiques
+
+ignorer des instructions
+
+simplifier la syntaxe
+
+Chaque ligne du code doit être exécutée réellement par le moteur.
+
+🎯 OBJECTIF À CORRIGER
+
+👏 L’éditeur s’affiche, mais les algorithmes ne s’exécutent pas.
+L’IA doit corriger cela en produisant :
+
+Un vrai parser
+
+Un vrai AST
+
+Un vrai moteur d’exécution JavaScript
+
+Un système de logs dans la console
+
+La mise à jour de l’état mémoire
+
+⭐ SYNTAXE À SUPPORTER
+Structure
+ALGORITHME Nom
+VARIABLES
+    x : ENTIER
+    nom : CHAINE
+DEBUT
+    x ← 5
+    AFFICHER(x)
+FIN
+
+Types
+
+ENTIER, REEL, CHAINE, BOOLEEN, CARACTERE
+
+Affectation
+variable ← expression
+
+Entrée
+LIRE(x)
+
+Affichage
+AFFICHER(expression)
+
+Conditions
+SI condition ALORS
+    ...
+SINON
+    ...
+FINSI
+
+Boucles
+TANT QUE condition FAIRE
+    ...
+FIN TANT QUE
+
+POUR i ← 1 A 10 FAIRE
+    ...
+FINPOUR
+
+Fonctions
+FONCTION Nom(a, b) : ENTIER
+DEBUT
+    RETOURNER a + b
+FINFONCTION
+
+🔧 CE QUE TU DOIS GÉNÉRER OU CORRIGER
+✔ 1. Créer/mettre à jour le fichier :
+/engine/parser/grammar.ne   (ou grammar.pegjs)
+
+✔ 2. Générer le parser :
+/engine/parser/parser.js
+
+
+Il doit retourner un AST complet.
+
+Exemple de nœuds :
+
+Program
+
+VariableDeclaration
+
+Assignment
+
+Display
+
+Condition
+
+While
+
+For
+
+FunctionCall
+
+Literal
+
+Identifier
+
+✔ 3. Corriger ou recréer le moteur d’exécution
+
+Fichier :
+
+/engine/runtime/interpreter.js
+
+
+Le moteur doit :
+
+🔹 Exécuter réellement chaque instruction
+🔹 Mettre à jour un objet mémoire :
+context.memory = { x: 5, nom: "Alice" }
+
+🔹 Appeler une fonction :
+onOutput("texte")
+
+
+Chaque fois que AFFICHER() est exécuté.
+
+🔹 Lever des erreurs :
+throw new ExecutionError("Variable non déclarée : agee", ligne)
+
+🔹 Supporter les boucles, conditions, fonctions…
+🔹 Exécuter PAS À PAS :
+
+Expose une méthode :
+
+step()
+
+✔ 4. Console d’exécution (déjà présente → connecter correctement)
+
+Créer une fonction appendOutput(message) dans React et la connecter à onOutput.
+
+✔ 5. Détection d’erreurs + ligne exacte
+
+Créer ou corriger :
+
+/engine/errors/errorHandler.js
+
+
+Il doit vérifier :
+
+variable non déclarée
+
+type incorrect
+
+fonction inconnue
+
+FIN manquant
+
+FINSI manquant
+
+FIN TANT QUE manquant
+
+erreur dans AFFICHER()
+
+🔥 CONTRAINTE ABSOLUE
+
+➡️ Après ton correctif, ce code doit fonctionner réellement :
+
+ALGORITHME Test
+VARIABLES
+    x : ENTIER
+DEBUT
+    x ← 10
+    AFFICHER(x)
+FIN
+
+
+La console doit réellement afficher :
+
+10
+
+📌 TA TÂCHE MAINTENANT
+
+👉 Corrige tout le moteur d’exécution pour qu’il exécute réellement les algorithmes écrits dans l’éditeur.
+👉 Si un fichier manque, crée-le.
+👉 Si une logique est inexistante, implémente-la.
+👉 Si le parser est incomplet, complète-le.
